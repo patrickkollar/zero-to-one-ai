@@ -79,8 +79,6 @@ That distinction matters.
 **The LLM provides judgment.  
 The system provides the decision framework.**
 
----
-
 ## What it does today
 
 ### Initial evaluation
@@ -154,54 +152,53 @@ Those corrections became structured criteria.
 
 Reasoning + scoring + workflow + interface.
 
-### 5 — The next step
+### 5 — The next question
 
-The current application is the first working version.
+The first application exposed a deeper problem:
 
-The next evolution is to give the system a much richer understanding of the person behind the resume — their experience, capabilities, career goals and preferences.
+**An AI system can evaluate opportunities, but it needs a much richer understanding of the person it's evaluating.**
 
----
+A resume is only one representation of a career.
 
-# What this demonstrates
+Different resumes can emphasize different capabilities, accomplishments and experiences. Older resumes may contain important evidence that disappeared from later versions simply because the narrative changed.
 
-- Human-in-the-loop AI
-- LLM-powered reasoning
-- Structured outputs
-- Deterministic scoring
-- Decision frameworks
-- Workflow orchestration
-- Streamlit application development
-- Iterative system design
-- Learning by building
-
-Most importantly:
-
-**The system was built by solving a real problem, not by starting with a technology demo.**
+That led to the next system.
 
 ---
 
-# What's next
+# Career Intelligence
 
-Job Needle Finder is the first experiment.
+The next stage of the project is a **Career Intelligence Profile (CIP)**.
 
-The next system will explore an AI professional experience guide — a system that can represent an individual's actual experience, capabilities, accomplishments and career goals, then use that context to answer questions about fit and transferability without inventing experience.
+The goal is not to create another resume.
 
-Longer term, that becomes part of a broader idea:
+The goal is to build a persistent, evidence-based understanding of the person behind the resume.
 
-**An AI operating partner for the individual operator.**
+The Career Intelligence system is designed to understand:
 
-A system that can understand:
+- Experience
+- Accomplishments
+- Capabilities
+- Scope
+- Evidence
+- Development
+- Career direction
+- Preferences
+- Boundaries
 
-- What you're trying to accomplish
-- What you've actually done
-- What you're good at
-- Where your experience transfers
-- What you're learning
-- What you've accomplished
-- What you should be thinking about next
+The important architectural distinction is that the original documents remain **source artifacts**.
 
-The long-term idea is simple:
+The LLM does not need to permanently "remember" every resume.
 
-> **Build systems that help people get better at the work they do.**
+Instead:
 
-This is my journey from **0 → 1 → N.**
+```text
+Source documents
+      ↓
+Document analysis
+      ↓
+Structured observations
+      ↓
+Career Intelligence Profile
+      ↓
+Applications that use the profile
