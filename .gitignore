@@ -15,6 +15,10 @@ venv/
 data/
 *.db
 
+# Private Career Intelligence source documents and personal data
+/career_intelligence/documents/
+/career_intelligence/data/
+
 # macOS / Windows clutter
 .DS_Store
 Thumbs.db
