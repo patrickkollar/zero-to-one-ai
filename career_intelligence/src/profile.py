@@ -286,7 +286,7 @@ def save_profile(profile: dict[str, Any], output_path: str | Path = DEFAULT_OUTP
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(
-        json.dumps(profile, indent=2, ensure_ascii=False) + "\\n",
+        json.dumps(profile, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     return output
