@@ -247,7 +247,7 @@ def build_interview_inventory(
                 ),
                 "source": source_name,
                 "source_type": source.get("source_type", "user_interview"),
-                "source_status": source.get("source_status", "user_confirmed_account"),
+                "source_status": source.get("source_status", "user_reported_account"),
                 "record_file": item["record_file"],
                 "record_id": record.get("record_id"),
                 "verification_note": source.get("verification_note"),
@@ -1550,7 +1550,7 @@ def build_capability_network(
             node_id, node_type, label, observation_id=obs_id,
             source=obs.get("source"), source_file=obs.get("record_file"),
             source_status=obs.get("source_status"), insight_ids=insight_ids,
-            evidence_status="user_confirmed_account",
+            evidence_status=obs.get("source_status", "user_reported_account"),
         )
         edge(node_id, cap, relationship, "user_interview_account", explanation, limits)
 

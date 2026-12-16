@@ -166,6 +166,24 @@ That led to the next system.
 
 ---
 
+
+## Try the Career Intelligence interview workflow
+
+Once the source resumes have been analyzed and the synthesis has been built, generate the canonical profile:
+
+```bash
+python -m career_intelligence.src.synthesize
+python -m career_intelligence.src.profile
+```
+
+Launch the evidence-first review and interview interface:
+
+```bash
+streamlit run career_intelligence_app.py
+```
+
+The workflow checks existing source evidence before asking a question. It asks one focused question only when an observation remains unresolved, and stores the answer as a user-reported interview record rather than silently promoting it to verified experience. See [the workflow guide](docs/cip-interview-workflow.md).
+
 # Career Intelligence
 
 The next stage of the project is a **Career Intelligence Profile (CIP)**.
