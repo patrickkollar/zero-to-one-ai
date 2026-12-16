@@ -51,7 +51,7 @@ def build_review_queue(profile: dict[str, Any], limit: int | None = None) -> lis
 
         investigation = record.get("investigation", {})
         evidence_status = investigation.get("evidence_review_status", "not_reviewed")
-        if evidence_status == "reviewed_resolved":
+        if evidence_status in {"reviewed_resolved", "interview_captured"}:
             continue
 
         uncertainty = record.get("uncertainty_type", "unclear_or_unclassified")
