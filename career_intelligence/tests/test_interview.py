@@ -66,6 +66,20 @@ class InterviewWorkflowTests(unittest.TestCase):
         self.assertEqual(record["interview_observations"][0]["observation_id"], "observation_123")
         self.assertEqual(record["interview_observations"][0]["structured_insights"], [])
 
+    def test_captured_observation_leaves_queue(self):
+        mark_evidence_review(self.profile, "observation_123", "reviewed_unresolved")
+        record = create_interview_record(
+            self.profile["records"]["open_observations"][0],
+            "I owned order execution.",
+            captured_at="2026-12-16T12:05:00Z",
+        )
+        from career_intelligence.src.interview import mark_interview_captured
+        mark_interview_captured(
+            self.profile, "observation_123", record["record_id"],
+            captured_at="2026-12-16T12:06:00Z",
+        )
+        self.assertEqual(build_review_queue(self.profile), [])
+
     def test_resolved_observation_leaves_queue(self):
         mark_evidence_review(self.profile, "observation_123", "reviewed_resolved")
         self.assertEqual(build_review_queue(self.profile), [])
