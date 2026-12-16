@@ -281,6 +281,17 @@ def load_json(path: str | Path) -> dict[str, Any]:
     return data
 
 
+def save_profile(profile: dict[str, Any], output_path: str | Path = DEFAULT_OUTPUT) -> Path:
+    """Persist an edited canonical profile as UTF-8 JSON."""
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(
+        json.dumps(profile, indent=2, ensure_ascii=False) + "\\n",
+        encoding="utf-8",
+    )
+    return output
+
+
 def write_profile(
     synthesis_path: str | Path = DEFAULT_SYNTHESIS,
     output_path: str | Path = DEFAULT_OUTPUT,
