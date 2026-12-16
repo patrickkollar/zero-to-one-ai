@@ -1,0 +1,28 @@
+name: Python tests
+
+on:
+  pull_request:
+    paths:
+      - "career_intelligence/**"
+      - ".github/workflows/python-tests.yml"
+  push:
+    branches:
+      - main
+      - "feature/**"
+    paths:
+      - "career_intelligence/**"
+      - ".github/workflows/python-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run Career Intelligence unit tests
+        run: python -m unittest discover -s career_intelligence/tests -v
