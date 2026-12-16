@@ -151,6 +151,8 @@ def build_profile(
                 relationship=item.get("relationship"),
                 materiality=item.get("materiality"),
                 jnf_relevance=item.get("jnf_relevance"),
+                recommended_action=item.get("recommended_action"),
+                uncertainty_type=item.get("uncertainty_type"),
                 investigation_guidance=item.get("investigation_guidance"),
                 source_details={
                     key: item.get(key)
