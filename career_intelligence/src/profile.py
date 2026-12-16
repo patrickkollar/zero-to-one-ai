@@ -72,7 +72,7 @@ def _make_record(
     return record
 
 
-def _source(name: Any, filename: Any, source_type: str = "resume_analysis") -> dict[str, Any] | None:
+def _source(name: Any, filename: Any, source_type: str = "resume") -> dict[str, Any] | None:
     if not name and not filename:
         return None
     return {
