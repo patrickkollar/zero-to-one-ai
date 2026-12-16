@@ -62,6 +62,11 @@ def _make_record(
         "sources": [source] if source else [],
         "record_status": "active",
         "review": _review_from_previous(previous),
+        "investigation": (
+            dict(previous.get("investigation", {}))
+            if previous and isinstance(previous.get("investigation"), dict)
+            else {}
+        ),
     }
     record.update(attributes)
     return record
