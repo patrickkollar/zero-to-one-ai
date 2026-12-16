@@ -53,6 +53,25 @@ class CanonicalProfileTests(unittest.TestCase):
         self.assertEqual(updated["review"]["confirmed_statement"],
                          "Builds and improves scalable operating models")
 
+    def test_preserves_evidence_review_state_when_refreshed(self):
+        first = build_profile(self.synthesis)
+        record = first["records"]["professional_identity"][0]
+        record["investigation"] = {
+            "evidence_review_status": "reviewed_unresolved",
+            "evidence_review_notes": "Checked source documents",
+            "evidence_reviewed_at": "2026-12-16",
+        }
+        refreshed = build_profile(self.synthesis, first)
+        updated = refreshed["records"]["professional_identity"][0]
+        self.assertEqual(
+            updated["investigation"]["evidence_review_status"],
+            "reviewed_unresolved",
+        )
+        self.assertEqual(
+            updated["investigation"]["evidence_review_notes"],
+            "Checked source documents",
+        )
+
     def test_retains_removed_source_record_instead_of_deleting(self):
         first = build_profile(self.synthesis)
         refreshed = build_profile({**self.synthesis, "professional_identity_signals": []}, first)
