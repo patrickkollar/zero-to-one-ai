@@ -228,25 +228,19 @@ def build_profile(
         if record_id not in seen:
             retained = dict(old)
             retained["record_status"] = "not_in_latest_synthesis"
-            bucket = next(
-                (name for name, values in records.items()
-                 if any(x.get("record_type") == retained.get("record_type") for x in values)),
-                None,
-            )
-            if bucket is None:
-                bucket = {
-                    "identity": "professional_identity",
-                    "role": "roles",
-                    "capability": "capabilities",
-                    "accomplishment": "accomplishments",
-                    "development": "development_signals",
-                    "career_direction": "career_direction_signals",
-                    "preference": "preferences",
-                    "theme": "repeated_themes",
-                    "observation": "open_observations",
-                    "interview_observation": "interview_observations",
-                    "capability_hypothesis": "interview_capability_hypotheses",
-                }.get(retained.get("record_type"), "open_observations")
+            bucket = {
+                "identity": "professional_identity",
+                "role": "roles",
+                "capability": "capabilities",
+                "accomplishment": "accomplishments",
+                "development": "development_signals",
+                "career_direction": "career_direction_signals",
+                "preference": "preferences",
+                "theme": "repeated_themes",
+                "observation": "open_observations",
+                "interview_observation": "interview_observations",
+                "capability_hypothesis": "interview_capability_hypotheses",
+            }.get(retained.get("record_type"), "open_observations")
             records[bucket].append(retained)
 
     return {
