@@ -48,7 +48,7 @@ if not queue:
     st.stop()
 
 item = queue[0]
-st.progress(1 / max(len(queue), 1), text=f"Next item · {len(queue)} in review queue")
+st.caption(f"Next item in a queue of {len(queue)} observations")
 
 st.subheader(item.get("topic") or "Career observation")
 st.write(item.get("claim") or "No claim text available.")
