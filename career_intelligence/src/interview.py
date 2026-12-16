@@ -100,6 +100,28 @@ def mark_evidence_review(
     raise KeyError(f"Observation not found: {observation_id}")
 
 
+def mark_interview_captured(
+    profile: dict[str, Any],
+    observation_id: str,
+    interview_record_id: str,
+    captured_at: str | None = None,
+) -> dict[str, Any]:
+    """Mark an observation as captured so it is not repeatedly prompted."""
+    for record in profile.get("records", {}).get("open_observations", []):
+        if record.get("record_id") == observation_id:
+            investigation = dict(record.get("investigation", {}))
+            if investigation.get("evidence_review_status") != "reviewed_unresolved":
+                raise ValueError("Observation must be reviewed and unresolved before capture")
+            investigation.update({
+                "evidence_review_status": "interview_captured",
+                "interview_record_id": interview_record_id,
+                "interview_captured_at": captured_at or datetime.now(timezone.utc).isoformat(),
+            })
+            record["investigation"] = investigation
+            return record
+    raise KeyError(f"Observation not found: {observation_id}")
+
+
 def create_interview_record(
     observation: dict[str, Any],
     answer: str,
